@@ -1,0 +1,208 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  code,
+  .font-mono-data {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* ==========================================================================
+   ROBLOX VOXEL / BLOCKY 3D ANIMATION ENGINE
+   ========================================================================== */
+
+.rbx-block-shadow {
+  box-shadow:
+    inset -3px -3px 0px rgba(0, 0, 0, 0.2),
+    inset 3px 3px 0px rgba(255, 255, 255, 0.28),
+    0 3px 6px rgba(15, 23, 42, 0.18);
+}
+
+.rbx-head-block {
+  box-shadow:
+    inset -4px -3px 0px rgba(180, 118, 8, 0.3),
+    inset 3px 3px 0px rgba(255, 255, 255, 0.45),
+    0 2px 5px rgba(15, 23, 42, 0.2);
+}
+
+/* Floor tile pattern for Roblox Hospital Ward */
+.rbx-hospital-floor {
+  background-color: #e2eef7;
+  background-image:
+    linear-gradient(90deg, rgba(15, 76, 129, 0.09) 1px, transparent 1px),
+    linear-gradient(rgba(15, 76, 129, 0.09) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Roblox stud pattern for baseplate strips */
+.rbx-stud-strip {
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.3) 26%, transparent 28%);
+  background-size: 14px 14px;
+}
+
+/* Idle gentle bounce */
+@keyframes rbxIdleBody {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-4px); }
+}
+
+/* Active walking + occasional hop ("berjalan loncat kesana kemari") */
+@keyframes rbxWalkBob {
+  0% { transform: translateY(0px); }
+  18% { transform: translateY(-4px); }
+  36% { transform: translateY(0px); }
+  52% { transform: translateY(-18px) scale(1.03); }
+  68% { transform: translateY(0px) scale(0.98, 1.02); }
+  84% { transform: translateY(-4px); }
+  100% { transform: translateY(0px); }
+}
+
+/* High playful jump */
+@keyframes rbxJumpPlayful {
+  0%, 100% { transform: translateY(0px) scaleY(1); }
+  15% { transform: translateY(2px) scaleY(0.92) scaleX(1.06); }
+  45% { transform: translateY(-28px) scaleY(1.05) scaleX(0.96); }
+  75% { transform: translateY(-3px) scaleY(0.95); }
+}
+
+/* Cheer victory jump (answer correct) */
+@keyframes rbxCheerJump {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  25% { transform: translateY(-22px) rotate(-4deg) scale(1.04); }
+  50% { transform: translateY(0px) rotate(0deg); }
+  75% { transform: translateY(-24px) rotate(4deg) scale(1.04); }
+}
+
+/* Alert / confused head-shake (answer wrong) */
+@keyframes rbxOopsShake {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  20% { transform: translateX(-5px) rotate(-6deg); }
+  40% { transform: translateX(5px) rotate(6deg); }
+  60% { transform: translateX(-4px) rotate(-4deg); }
+  80% { transform: translateX(4px) rotate(4deg); }
+}
+
+/* Articulated limbs while walking */
+@keyframes rbxLegWalkL {
+  0%, 100% { transform: rotate(24deg); }
+  50% { transform: rotate(-24deg); }
+}
+@keyframes rbxLegWalkR {
+  0%, 100% { transform: rotate(-24deg); }
+  50% { transform: rotate(24deg); }
+}
+@keyframes rbxArmWalkL {
+  0%, 100% { transform: rotate(-22deg); }
+  50% { transform: rotate(22deg); }
+}
+@keyframes rbxArmWalkR {
+  0%, 100% { transform: rotate(22deg); }
+  50% { transform: rotate(-22deg); }
+}
+
+/* Articulated arms cheering */
+@keyframes rbxArmCheerL {
+  0%, 100% { transform: rotate(148deg); }
+  50% { transform: rotate(165deg); }
+}
+@keyframes rbxArmCheerR {
+  0%, 100% { transform: rotate(-148deg); }
+  50% { transform: rotate(-165deg); }
+}
+
+/* Scratching head / thinking when wrong */
+@keyframes rbxArmScratchR {
+  0%, 100% { transform: rotate(-125deg); }
+  50% { transform: rotate(-142deg); }
+}
+
+/* Ground shadow scale synced to jumping */
+@keyframes rbxShadowJump {
+  0%, 100% { transform: scaleX(1); opacity: 0.28; }
+  45% { transform: scaleX(0.58); opacity: 0.14; }
+}
+
+/* Roaming patrol paths across the hospital ward */
+@keyframes rbxPatrolA {
+  0%   { transform: translateX(0px); }
+  46%  { transform: translateX(135px); }
+  50%  { transform: translateX(135px); }
+  96%  { transform: translateX(0px); }
+  100% { transform: translateX(0px); }
+}
+@keyframes rbxPatrolB {
+  0%   { transform: translateX(0px); }
+  46%  { transform: translateX(-115px); }
+  50%  { transform: translateX(-115px); }
+  96%  { transform: translateX(0px); }
+  100% { transform: translateX(0px); }
+}
+@keyframes rbxPatrolC {
+  0%   { transform: translateX(-35px); }
+  46%  { transform: translateX(95px); }
+  50%  { transform: translateX(95px); }
+  96%  { transform: translateX(-35px); }
+  100% { transform: translateX(-35px); }
+}
+@keyframes rbxQuizPace {
+  0%   { transform: translateX(-14px); }
+  50%  { transform: translateX(18px); }
+  100% { transform: translateX(-14px); }
+}
+
+/* Confetti / star pop on correct answer */
+@keyframes rbxSparkFloat {
+  0%   { transform: translateY(0px) scale(0.5); opacity: 0; }
+  30%  { transform: translateY(-16px) scale(1.1); opacity: 1; }
+  100% { transform: translateY(-38px) scale(0.8); opacity: 0; }
+}
+
+.anim-rbx-idle { animation: rbxIdleBody 2.1s ease-in-out infinite; }
+.anim-rbx-walk { animation: rbxWalkBob 1.7s ease-in-out infinite; }
+.anim-rbx-jump { animation: rbxJumpPlayful 0.85s ease-in-out infinite; }
+.anim-rbx-cheer { animation: rbxCheerJump 0.72s ease-in-out infinite; }
+.anim-rbx-oops { animation: rbxOopsShake 0.48s ease-in-out 3; }
+
+.anim-leg-l { animation: rbxLegWalkL 0.62s ease-in-out infinite; }
+.anim-leg-r { animation: rbxLegWalkR 0.62s ease-in-out infinite; }
+.anim-arm-l { animation: rbxArmWalkL 0.62s ease-in-out infinite; }
+.anim-arm-r { animation: rbxArmWalkR 0.62s ease-in-out infinite; }
+
+.anim-arm-cheer-l { animation: rbxArmCheerL 0.45s ease-in-out infinite; }
+.anim-arm-cheer-r { animation: rbxArmCheerR 0.45s ease-in-out infinite; }
+.anim-arm-scratch { animation: rbxArmScratchR 0.55s ease-in-out infinite; }
+
+.anim-shadow-jump { animation: rbxShadowJump 0.85s ease-in-out infinite; }
+.anim-patrol-a { animation: rbxPatrolA 7.5s ease-in-out infinite; }
+.anim-patrol-b { animation: rbxPatrolB 8.2s ease-in-out infinite; }
+.anim-patrol-c { animation: rbxPatrolC 6.8s ease-in-out infinite; }
+.anim-quiz-pace { animation: rbxQuizPace 3.6s ease-in-out infinite; }
+.anim-spark { animation: rbxSparkFloat 1.2s ease-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-rbx-idle,
+  .anim-rbx-walk,
+  .anim-rbx-jump,
+  .anim-rbx-cheer,
+  .anim-rbx-oops,
+  .anim-leg-l,
+  .anim-leg-r,
+  .anim-arm-l,
+  .anim-arm-r,
+  .anim-arm-cheer-l,
+  .anim-arm-cheer-r,
+  .anim-arm-scratch,
+  .anim-shadow-jump,
+  .anim-patrol-a,
+  .anim-patrol-b,
+  .anim-patrol-c,
+  .anim-quiz-pace,
+  .anim-spark {
+    animation: none !important;
+  }
+}

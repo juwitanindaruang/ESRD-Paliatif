@@ -1,0 +1,1331 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modul & Kuis Animasi Roblox — Keperawatan Paliatif ESRD | Institut Kesehatan Rajawali</title>
+  <style>
+    :root {
+      --navy: #0c3547;
+      --navy-dark: #07222e;
+      --teal: #0d9488;
+      --teal-light: #ccfbf1;
+      --roblox-green: #16a34a;
+      --roblox-blue: #2563eb;
+      --roblox-amber: #f59e0b;
+      --roblox-red: #dc2626;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* HEADER */
+    header {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 60%, #115e59 100%);
+      color: #fff;
+      padding: 20px 24px;
+      box-shadow: 0 6px 20px rgba(7, 34, 46, 0.28);
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    .header-flex {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex: 1;
+      min-width: 280px;
+    }
+
+    .emblem-badge {
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #38bdf8, #0284c7 60%, #0f172a);
+      border: 3px solid #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-weight: 800;
+      font-size: 0.62rem;
+      line-height: 1.1;
+      letter-spacing: 0.4px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      flex-shrink: 0;
+    }
+
+    .emblem-badge span.cross {
+      font-size: 1.35rem;
+      color: #fde047;
+      margin-bottom: 2px;
+    }
+
+    .title-area .tag {
+      display: inline-block;
+      background: rgba(255,255,255,0.16);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+    }
+
+    .title-area h1 {
+      margin: 0;
+      font-size: 1.35rem;
+      line-height: 1.25;
+    }
+
+    .title-area p {
+      margin: 5px 0 0;
+      font-size: 0.9rem;
+      opacity: 0.92;
+    }
+
+    /* ROBLOX MINI STAGE IN HEADER */
+    .roblox-parade {
+      display: flex;
+      align-items: flex-end;
+      gap: 14px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255,255,255,0.22);
+      padding: 12px 18px 8px;
+      border-radius: 16px;
+    }
+
+    /* ROBLOX AVATAR ENGINE (CSS 3D-BLOCKY) */
+    .rbx-char {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      transition: transform 0.25s ease;
+    }
+
+    .rbx-char.idle { animation: rbxBounce 1.8s infinite ease-in-out; }
+    .rbx-char.cheer { animation: rbxJump 0.55s infinite alternate ease-out; }
+    .rbx-char.oops { animation: rbxShake 0.4s 3 ease-in-out; }
+
+    @keyframes rbxBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+    @keyframes rbxJump {
+      0% { transform: translateY(0) scale(1); }
+      100% { transform: translateY(-16px) scale(1.05); }
+    }
+    @keyframes rbxShake {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-7deg); }
+      75% { transform: rotate(7deg); }
+    }
+
+    .rbx-hat {
+      width: 30px;
+      height: 8px;
+      border-radius: 4px 4px 0 0;
+      margin-bottom: -1px;
+      z-index: 2;
+    }
+
+    .rbx-head {
+      width: 28px;
+      height: 26px;
+      background: #fde047;
+      border: 2px solid #ca8a04;
+      border-radius: 5px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .rbx-eyes {
+      display: flex;
+      gap: 7px;
+      margin-top: 2px;
+    }
+    .rbx-eyes span {
+      width: 4px;
+      height: 4px;
+      background: #0f172a;
+      border-radius: 50%;
+    }
+    .rbx-mouth {
+      width: 10px;
+      height: 4px;
+      border-bottom: 2px solid #0f172a;
+      border-radius: 0 0 6px 6px;
+      margin-top: 2px;
+    }
+
+    .rbx-body-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 2px;
+      margin-top: 1px;
+    }
+
+    .rbx-arm {
+      width: 9px;
+      height: 26px;
+      background: #fde047;
+      border: 1.5px solid #ca8a04;
+      border-radius: 3px;
+      transform-origin: top center;
+    }
+    .rbx-char.cheer .rbx-arm.left { transform: rotate(145deg); }
+    .rbx-char.cheer .rbx-arm.right { transform: rotate(-145deg); }
+    .rbx-char.idle .rbx-arm.left { animation: armSwingL 1.8s infinite ease-in-out; }
+    .rbx-char.idle .rbx-arm.right { animation: armSwingR 1.8s infinite ease-in-out; }
+
+    @keyframes armSwingL { 0%,100% { transform: rotate(6deg); } 50% { transform: rotate(-8deg); } }
+    @keyframes armSwingR { 0%,100% { transform: rotate(-6deg); } 50% { transform: rotate(8deg); } }
+
+    .rbx-torso {
+      width: 30px;
+      height: 28px;
+      border-radius: 4px;
+      border: 2px solid rgba(0,0,0,0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.65rem;
+      font-weight: 900;
+      color: #fff;
+    }
+
+    .rbx-legs {
+      display: flex;
+      gap: 3px;
+      margin-top: 1px;
+    }
+    .rbx-leg {
+      width: 13px;
+      height: 22px;
+      background: #1e3a8a;
+      border: 1.5px solid #172554;
+      border-radius: 2px 2px 4px 4px;
+    }
+
+    .rbx-label {
+      margin-top: 4px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      background: rgba(15, 23, 42, 0.78);
+      color: #fff;
+      padding: 1px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* NAV TABS */
+    .nav-bar {
+      display: flex;
+      gap: 10px;
+      margin: 20px auto 16px;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      border: 2px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      cursor: pointer;
+      transition: 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-btn:hover { border-color: var(--teal); }
+    .nav-btn.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+      box-shadow: 0 4px 12px rgba(12, 53, 71, 0.22);
+    }
+
+    /* CARDS & LAYOUT */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 3px 14px rgba(15, 23, 42, 0.04);
+    }
+
+    .hidden { display: none !important; }
+
+    /* MODULE CHAPTERS */
+    .chapter-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .chap-btn {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--navy);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .chap-btn.active {
+      background: var(--teal);
+      color: #fff;
+      border-color: var(--teal);
+    }
+
+    .mod-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+      margin-top: 14px;
+    }
+
+    .info-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-left: 4px solid var(--teal);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .info-box h4 {
+      margin: 0 0 8px;
+      color: var(--navy);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--navy);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    tr:nth-child(even) td { background: #f8fafc; }
+
+    /* QUIZ ARENA */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin: 16px 0;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: var(--navy);
+    }
+
+    input, select {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.95rem;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 11px;
+      padding: 12px 20px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: 0.18s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary { background: var(--navy); color: #fff; }
+    .btn-primary:hover { background: var(--navy-dark); }
+    .btn-teal { background: var(--teal); color: #fff; }
+    .btn-teal:hover { background: #0f766e; }
+    .btn-amber { background: var(--roblox-amber); color: #0f172a; }
+    .btn-outline { background: #fff; color: var(--navy); border: 1.5px solid var(--navy); }
+
+    .quiz-hud {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      background: linear-gradient(90deg, #0f172a, #1e293b);
+      color: #fff;
+      padding: 14px 18px;
+      border-radius: 14px;
+      margin-bottom: 18px;
+    }
+
+    .hud-item span {
+      display: block;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      opacity: 0.78;
+    }
+
+    .hud-item strong {
+      font-size: 1.15rem;
+      color: #38bdf8;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--teal), var(--roblox-green));
+      width: 2%;
+      transition: width 0.3s ease;
+    }
+
+    /* CLINICAL SCENE STAGE */
+    .scene-stage {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      background: linear-gradient(135deg, #e0f2fe 0%, #f0fdfa 100%);
+      border: 2px solid #bae6fd;
+      border-radius: 16px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .scene-actors {
+      display: flex;
+      align-items: flex-end;
+      gap: 22px;
+      padding: 6px 12px;
+    }
+
+    .speech-bubble {
+      flex: 1;
+      min-width: 240px;
+      background: #fff;
+      border: 2px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 14px 16px;
+      position: relative;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.04);
+    }
+
+    .role-pill {
+      display: inline-block;
+      background: var(--navy);
+      color: #fff;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .question-text {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text);
+      margin: 8px 0 14px;
+    }
+
+    .options-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .option-card {
+      width: 100%;
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-size: 0.96rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .option-card:hover:not(:disabled) {
+      border-color: var(--roblox-blue);
+      background: #eff6ff;
+      transform: translateX(3px);
+    }
+
+    .option-card.correct {
+      border-color: var(--roblox-green);
+      background: #dcfce7;
+      color: #14532d;
+      font-weight: 700;
+    }
+
+    .option-card.wrong {
+      border-color: var(--roblox-red);
+      background: #fee2e2;
+      color: #7f1d1d;
+    }
+
+    .opt-key {
+      background: #e2e8f0;
+      color: var(--navy);
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 7px;
+      flex-shrink: 0;
+    }
+
+    .option-card.correct .opt-key { background: var(--roblox-green); color: #fff; }
+    .option-card.wrong .opt-key { background: var(--roblox-red); color: #fff; }
+
+    .explanation-panel {
+      margin-top: 16px;
+      padding: 16px 18px;
+      border-radius: 12px;
+      background: #f8fafc;
+      border-left: 5px solid var(--teal);
+    }
+
+    .quiz-footer-nav {
+      margin-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .stat-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 14px;
+      margin: 18px 0;
+    }
+
+    .stat-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .stat-box strong {
+      display: block;
+      font-size: 1.6rem;
+      color: var(--navy);
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px 16px 40px;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container header-flex">
+      <div class="brand-box">
+        <div class="emblem-badge" title="Institut Kesehatan Rajawali Bandung">
+          <span class="cross">&#10010;</span>
+          <span>IKR</span>
+          <span>BANDUNG</span>
+        </div>
+        <div class="title-area">
+          <span class="tag">KEPERAWATAN PALIATIF &bull; S1 KEPERAWATAN</span>
+          <h1>Asuhan Keperawatan Paliatif pada Pasien Gagal Ginjal Stadium Terminal</h1>
+          <p>Disusun oleh: <strong>dr. Juwita Ninda Suherman, M.Kes, AIFO (K)</strong> &bull; <strong>Institut Kesehatan Rajawali Bandung</strong></p>
+        </div>
+      </div>
+
+      <!-- Panggung Karakter Roblox Interprofesional -->
+      <div class="roblox-parade" aria-label="Karakter Roblox Tim Kesehatan dan Pasien">
+        <div class="rbx-char idle">
+          <div class="rbx-hat" style="background:#ffffff;border:1px solid #94a3b8;"></div>
+          <div class="rbx-head"><div class="rbx-eyes"><span></span><span></span></div><div class="rbx-mouth"></div></div>
+          <div class="rbx-body-row">
+            <div class="rbx-arm left"></div>
+            <div class="rbx-torso" style="background:#0d9488;">Ns</div>
+            <div class="rbx-arm right"></div>
+          </div>
+          <div class="rbx-legs"><div class="rbx-leg"></div><div class="rbx-leg"></div></div>
+          <span class="rbx-label">Perawat</span>
+        </div>
+
+        <div class="rbx-char idle" style="animation-delay:0.25s;">
+          <div class="rbx-hat" style="background:#0284c7;"></div>
+          <div class="rbx-head"><div class="rbx-eyes"><span></span><span></span></div><div class="rbx-mouth"></div></div>
+          <div class="rbx-body-row">
+            <div class="rbx-arm left"></div>
+            <div class="rbx-torso" style="background:#f8fafc;color:#0f172a;">dr</div>
+            <div class="rbx-arm right"></div>
+          </div>
+          <div class="rbx-legs"><div class="rbx-leg"></div><div class="rbx-leg"></div></div>
+          <span class="rbx-label">Dokter</span>
+        </div>
+
+        <div class="rbx-char idle" style="animation-delay:0.5s;">
+          <div class="rbx-hat" style="background:#f59e0b;"></div>
+          <div class="rbx-head"><div class="rbx-eyes"><span></span><span></span></div><div class="rbx-mouth"></div></div>
+          <div class="rbx-body-row">
+            <div class="rbx-arm left"></div>
+            <div class="rbx-torso" style="background:#2563eb;">Px</div>
+            <div class="rbx-arm right"></div>
+          </div>
+          <div class="rbx-legs"><div class="rbx-leg" style="background:#475569;"></div><div class="rbx-leg" style="background:#475569;"></div></div>
+          <span class="rbx-label">Pasien</span>
+        </div>
+
+        <div class="rbx-char idle" style="animation-delay:0.75s;">
+          <div class="rbx-hat" style="background:#16a34a;"></div>
+          <div class="rbx-head"><div class="rbx-eyes"><span></span><span></span></div><div class="rbx-mouth"></div></div>
+          <div class="rbx-body-row">
+            <div class="rbx-arm left"></div>
+            <div class="rbx-torso" style="background:#16a34a;">Gz</div>
+            <div class="rbx-arm right"></div>
+          </div>
+          <div class="rbx-legs"><div class="rbx-leg"></div><div class="rbx-leg"></div></div>
+          <span class="rbx-label">Ahli Gizi</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="nav-bar">
+      <button class="nav-btn active" id="navModul" onclick="showMainTab('modul')">&#128214; Modul Pembelajaran (Bab I–VIII)</button>
+      <button class="nav-btn" id="navKuis" onclick="showMainTab('kuis')">&#127918; Kuis Animasi Roblox (50 Soal)</button>
+      <button class="nav-btn" id="navBoard" onclick="showMainTab('board')">&#127942; Papan Skor Mahasiswa</button>
+    </div>
+
+    <!-- ==================== TAB 1: MODUL PEMBELAJARAN ==================== -->
+    <section id="viewModul">
+      <div class="card">
+        <div class="chapter-pills" id="chapterPills">
+          <button class="chap-btn active" onclick="selectChapter(1, this)">Bab I: Pendahuluan &amp; Paliatif</button>
+          <button class="chap-btn" onclick="selectChapter(2, this)">Bab II: Anatomi &amp; WET BREAD</button>
+          <button class="chap-btn" onclick="selectChapter(3, this)">Bab III: Stadium KDOQI &amp; Fase</button>
+          <button class="chap-btn" onclick="selectChapter(4, this)">Bab IV: Etiologi &amp; Pathway</button>
+          <button class="chap-btn" onclick="selectChapter(5, this)">Bab V: Manifestasi &amp; Penunjang</button>
+          <button class="chap-btn" onclick="selectChapter(6, this)">Bab VI: Terapi &amp; Paliatif ESRD</button>
+          <button class="chap-btn" onclick="selectChapter(7, this)">Bab VII: Askep SDKI-SLKI-SIKI</button>
+          <button class="chap-btn" onclick="selectChapter(8, this)">Bab VIII: Kasus Tuan B &amp; LK</button>
+        </div>
+
+        <div id="chapterContent"></div>
+
+        <div style="margin-top:20px; padding-top:16px; border-top:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+          <span style="font-size:0.9rem; color:var(--muted);">Sudah mempelajari materi modul? Uji pemahaman Anda melalui 50 soal simulasi klinis interaktif.</span>
+          <button class="btn btn-teal" onclick="showMainTab('kuis')">Masuk ke Arena Kuis Roblox 50 Soal &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: KUIS ANIMASI ROBLOX ==================== -->
+    <section id="viewKuis" class="hidden">
+      <!-- SETUP SCREEN -->
+      <div id="quizSetupCard" class="card">
+        <h2 style="margin-top:0; color:var(--navy);">Persiapan Simulasi Kuis Klinis Roblox (50 Soal)</h2>
+        <p>Setiap soal menghadirkan simulasi dialog antara <strong>Pasien Gagal Ginjal Stadium Terminal (ESRD)</strong> dengan berbagai tenaga kesehatan (<strong>Perawat Paliatif, Dokter Sp.PD, Perawat Unit Hemodialisis, Ahli Gizi Klinis, Apoteker, dan Rohaniawan</strong>).</p>
+
+        <div class="form-grid">
+          <div>
+            <label for="inpNama">Nama Lengkap Mahasiswa *</label>
+            <input type="text" id="inpNama" placeholder="Contoh: Rina Marlina, S.Kep" />
+          </div>
+          <div>
+            <label for="inpNim">NIM *</label>
+            <input type="text" id="inpNim" placeholder="Contoh: 211101045" />
+          </div>
+          <div>
+            <label for="inpKelas">Kelas / Semester *</label>
+            <input type="text" id="inpKelas" placeholder="Contoh: S1 Keperawatan - Sem 6" />
+          </div>
+          <div>
+            <label for="inpMode">Pilih Paket Soal</label>
+            <select id="inpMode">
+              <option value="ALL">Paket Lengkap: 50 Soal (Teori &amp; Kasus)</option>
+              <option value="TEORI">Bagian A: 25 Soal Teori (No. 1–25)</option>
+              <option value="KASUS">Bagian B: 25 Soal Kasus Interprofesional (No. 26–50)</option>
+            </select>
+          </div>
+        </div>
+
+        <button class="btn btn-primary" onclick="startQuizArena()">&#9654; Mulai Kuis Sekarang</button>
+      </div>
+
+      <!-- ACTIVE QUIZ SCREEN -->
+      <div id="quizPlayCard" class="card hidden">
+        <div class="quiz-hud">
+          <div class="hud-item"><span>Mahasiswa</span><strong id="hudStudent">-</strong></div>
+          <div class="hud-item"><span>Progres Soal</span><strong id="hudProg">1 / 50</strong></div>
+          <div class="hud-item"><span>Skor Poin</span><strong id="hudPoints">0</strong></div>
+          <div class="hud-item"><span>Streak Benar</span><strong id="hudStreak">0x</strong></div>
+          <div class="hud-item"><span>Waktu</span><strong id="hudTime">00:00</strong></div>
+        </div>
+
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+        <!-- Panggung Animasi Roblox Interaktif per Soal -->
+        <div class="scene-stage">
+          <div class="scene-actors" id="sceneActors"></div>
+          <div class="speech-bubble">
+            <span class="role-pill" id="sceneRoleBadge">KOLABORASI INTERPROFESIONAL</span>
+            <div id="sceneDialogue" style="font-size:0.92rem; color:var(--navy); font-weight:600;"></div>
+          </div>
+        </div>
+
+        <div class="question-text" id="qPrompt">Memuat pertanyaan...</div>
+        <div class="options-list" id="qOptions"></div>
+
+        <div id="qExplanation" class="explanation-panel hidden"></div>
+
+        <div class="quiz-footer-nav">
+          <button class="btn btn-outline" id="btnPrevQ" onclick="navigateQuestion(-1)">&larr; Sebelumnya</button>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn btn-primary" id="btnNextQ" onclick="navigateQuestion(1)">Berikutnya &rarr;</button>
+            <button class="btn btn-amber" id="btnSubmitQ" onclick="finishQuizArena()">&#127942; Selesai &amp; Simpan Skor</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- RESULT SCREEN -->
+      <div id="quizResultCard" class="card hidden">
+        <h2 style="margin-top:0; color:var(--navy);">&#127881; Evaluasi Selesai!</h2>
+        <p id="resHeaderText"></p>
+        <div class="stat-cards">
+          <div class="stat-box"><span>Total Skor</span><strong id="resSkor">0</strong></div>
+          <div class="stat-box"><span>Jawaban Benar</span><strong id="resBenar">0 / 50</strong></div>
+          <div class="stat-box"><span>Nilai Akhir (0–100)</span><strong id="resNilai">0</strong></div>
+          <div class="stat-box"><span>Durasi Pengerjaan</span><strong id="resDurasi">0 detik</strong></div>
+        </div>
+        <div style="display:flex; gap:12px; flex-wrap:wrap;">
+          <button class="btn btn-primary" onclick="showMainTab('board')">Lihat Papan Skor</button>
+          <button class="btn btn-outline" onclick="restartQuizArena()">Ulangi Kuis</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: LEADERBOARD ==================== -->
+    <section id="viewBoard" class="hidden">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:12px;">
+          <div>
+            <h2 style="margin:0; color:var(--navy);">Papan Skor Mahasiswa (Leaderboard)</h2>
+            <p style="margin:4px 0 0; font-size:0.88rem; color:var(--muted);">Rekap hasil kuis Asuhan Keperawatan Paliatif pada Gagal Ginjal Stadium Terminal.</p>
+          </div>
+          <button class="btn btn-teal" onclick="exportLeaderboardCSV()">&#128190; Unduh Rekap CSV</button>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Peringkat</th>
+              <th>Nama Mahasiswa</th>
+              <th>NIM</th>
+              <th>Kelas</th>
+              <th>Paket</th>
+              <th>Benar</th>
+              <th>Nilai (0–100)</th>
+              <th>Skor Arena</th>
+              <th>Waktu</th>
+            </tr>
+          </thead>
+          <tbody id="boardTbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <strong>Institut Kesehatan Rajawali — Bandung, Indonesia</strong><br />
+    Modul &amp; Simulasi Interaktif: <em>Asuhan Keperawatan Paliatif pada Pasien Gagal Ginjal Stadium Terminal</em> &bull; Penyusun: <strong>dr. Juwita Ninda Suherman, M.Kes, AIFO (K)</strong>
+  </footer>
+
+  <script>
+    /* ==================== DATA MODUL (BAB I - VIII) ==================== */
+    const MODULE_CHAPTERS = {
+      1: `
+        <h2>Bab I. Pendahuluan dan Landasan Konseptual Perawatan Paliatif</h2>
+        <p><strong>Perawatan paliatif (palliative care)</strong> adalah pendekatan pelayanan kesehatan terpadu untuk meningkatkan kualitas hidup pasien dan keluarga yang menghadapi penyakit terminal atau mengancam kehidupan (WHO, 2018). Pada <strong>Gagal Ginjal Stadium Terminal / End-Stage Renal Disease (ESRD)</strong>, ginjal mengalami kegagalan menetap sehingga tubuh tidak mampu mempertahankan homeostasis metabolisme, cairan, maupun elektrolit.</p>
+        <div class="mod-grid">
+          <div class="info-box">
+            <h4>Epidemiologi (Riskesdas &amp; Global)</h4>
+            <ul>
+              <li>Indonesia (Riskesdas 2018): <strong>713.783 kasus</strong> GGK (meningkat dari 499.800 kasus pada 2013); Jawa Tengah mencatat 96.794 kasus.</li>
+              <li>Global: insidensi ESRD meningkat ~8% per tahun; &gt;300.000 pasien menjalani terapi di AS.</li>
+            </ul>
+          </div>
+          <div class="info-box">
+            <h4>5 Pilar Perawatan Paliatif Nefrologi</h4>
+            <ol>
+              <li>Penghargaan terhadap kehidupan &amp; proses alamiah.</li>
+              <li>Pengendalian gejala secara proaktif (ESAS-r: Renal).</li>
+              <li>Pendekatan berpusat pada pasien dan keluarga.</li>
+              <li>Komunikasi terapeutik &amp; <em>Advance Care Planning</em>.</li>
+              <li>Kolaborasi tim interprofesional (Dokter, Perawat, Ahli Gizi, Apoteker, Rohaniawan).</li>
+            </ol>
+          </div>
+        </div>
+        <table>
+          <thead><tr><th>Dimensi</th><th>Pendekatan Biomedis Konvensional</th><th>Pendekatan Terpadu Renal Paliatif</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Fokus Utama</strong></td><td>Target laboratorium (ureum, kreatinin, Kt/V) &amp; perpanjangan hidup semata.</td><td>Optimalisasi kualitas hidup, kenyamanan, pengendalian beban gejala, dan nilai hidup pasien.</td></tr>
+            <tr><td><strong>Keputusan Klinis</strong></td><td>Berpusat pada protokol klinis dan rekomendasi medis sepihak.</td><td><em>Shared decision making</em> berdasarkan manfaat, beban terapi, dan preferensi pasien-keluarga.</td></tr>
+            <tr><td><strong>Manajemen Gejala</strong></td><td>Menangani keluhan fisik episodik atau hasil lab.</td><td>Pengkajian holistik berkala (fisik, emosional, sosial, distres spiritual).</td></tr>
+            <tr><td><strong>Perencanaan Akhir Hayat</strong></td><td>Sering tertunda hingga terjadi krisis akut.</td><td><em>Advance care planning</em> dilakukan bertahap sejak dini secara kondusif.</td></tr>
+          </tbody>
+        </table>
+      `,
+      2: `
+        <h2>Bab II. Anatomi dan Fisiologi Sistem Perkemihan (WET BREAD)</h2>
+        <p>Ginjal manusia normal memiliki sekitar <strong>1 juta nefron</strong> per ginjal, menyaring <strong>120–150 liter darah/hari</strong> untuk menghasilkan <strong>1–2 liter urin</strong> melalui empat tahap: <em>Filtrasi Glomerulus, Reabsorpsi Tubular, Sekresi Tubular,</em> dan <em>Ekskresi</em> (Ekskresi = Filtrasi &minus; Reabsorpsi + Sekresi).</p>
+        <table>
+          <thead><tr><th>Kode WET BREAD</th><th>Fungsi Fisiologis Ginjal</th><th>Dampak Klinis bila Gagal</th></tr></thead>
+          <tbody>
+            <tr><td><strong>W</strong> - Water balance</td><td>Mengatur osmolalitas cairan tubuh melalui pemekatan/pengenceran urin.</td><td>Retensi air, edema tungkai/periorbital, edema paru akut.</td></tr>
+            <tr><td><strong>E</strong> - Electrolyte balance</td><td>Menjaga keseimbangan Na+, K+, Ca2+, PO43-, dan Mg2+.</td><td>Hiperkalemia (risiko aritmia), hiponatremia dilusional, hiperfosfatemia.</td></tr>
+            <tr><td><strong>T</strong> - Toxin removal</td><td>Mengekskresikan ureum, kreatinin, dan asam urat.</td><td>Sindrom uremia / azotemia multisistem.</td></tr>
+            <tr><td><strong>B</strong> - Blood pressure</td><td>Mengendalikan tekanan darah jangka panjang melalui volume &amp; tonus vaskular.</td><td>Hipertensi sekunder renalis.</td></tr>
+            <tr><td><strong>R</strong> - Renin formation</td><td>Sel jukstaglomerular mensekresikan renin untuk mengaktifkan RAAS.</td><td>Aktivasi RAAS kronis &rarr; vasokonstriksi &amp; retensi Na-air.</td></tr>
+            <tr><td><strong>E</strong> - Erythropoietin</td><td>Mensekresikan EPO untuk merangsang eritropoiesis di sumsum tulang.</td><td>Anemia normositik normokromik kronis.</td></tr>
+            <tr><td><strong>A</strong> - Acid-base balance</td><td>Mengekskresikan ion H+ &amp; NH3 serta mereabsorpsi HCO3-.</td><td>Asidosis metabolik (kompensasi napas Kussmaul).</td></tr>
+            <tr><td><strong>D</strong> - Vitamin D</td><td>Mengaktifkan vitamin D menjadi kalsitriol untuk absorpsi kalsium usus.</td><td>Hipokalsemia, hiperparatiroidisme sekunder, <em>renal osteodystrophy</em>.</td></tr>
+          </tbody>
+        </table>
+      `,
+      3: `
+        <h2>Bab III. Definisi dan Klasifikasi Stadium PGK hingga Gagal Ginjal Stadium Terminal</h2>
+        <p>Menurut <strong>KDOQI</strong>, Penyakit Ginjal Kronis (PGK) ditegakkan bila terdapat kerusakan ginjal atau <strong>LFG &lt; 60 mL/menit/1,73 m&sup2; selama &ge; 3 bulan</strong>. <strong>Gagal Ginjal Stadium Terminal (ESRD / Stadium 5)</strong> terjadi bila <strong>LFG &lt; 15 mL/menit/1,73 m&sup2;</strong> (sisa fungsi nefron &lt; 10–15%).</p>
+        <table>
+          <thead><tr><th>Stadium KDOQI</th><th>LFG (mL/menit/1,73 m&sup2;)</th><th>Gambaran Klinis &amp; Komplikasi Utama</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Stadium 1</strong></td><td>&ge; 90</td><td>Kerusakan ginjal dengan fungsi normal/meningkat (albuminuria persisten).</td></tr>
+            <tr><td><strong>Stadium 2</strong></td><td>60 – 89</td><td>Penurunan ringan LFG; tekanan darah mulai meningkat.</td></tr>
+            <tr><td><strong>Stadium 3a &amp; 3b</strong></td><td>45–59 (3a) | 30–44 (3b)</td><td>Penurunan ringan–berat; muncul hiperfosfatemia, hipokalsemia, anemia, hiperparatiroid.</td></tr>
+            <tr><td><strong>Stadium 4</strong></td><td>15 – 29</td><td>Penurunan berat; malnutrisi, asidosis metabolik, kecenderungan hiperkalemia, persiapan RRT.</td></tr>
+            <tr><td><strong>Stadium 5 (ESRD)</strong></td><td>&lt; 15 atau dialisis</td><td>Gagal ginjal terminal; sindrom uremia berat, hipervolemia, gagal jantung, indikasi RRT &amp; paliatif.</td></tr>
+          </tbody>
+        </table>
+        <div class="info-box">
+          <h4>Empat Fase Klinis Penurunan Cadangan Ginjal</h4>
+          <ol>
+            <li><strong>Diminished Renal Reserve (hilang 40–75% nefron):</strong> Kompensasi hipertrofi &amp; hiperfiltrasi menjaga homeostasis; pasien asimtomatik.</li>
+            <li><strong>Renal Insufficiency (hilang 75–90% nefron):</strong> Kreatinin &amp; BUN mulai naik; ginjal gagal memekatkan urin &rarr; <em>poliuria &amp; nokturia</em>; anemia ringan.</li>
+            <li><strong>Renal Failure (hilang &gt; 90% nefron):</strong> Oliguria, hipertensi sulit terkendali, asidosis metabolik, hiperfosfatemia, mual/anoreksia.</li>
+            <li><strong>End-Stage Renal Disease / ESRD (sisa &lt; 10%):</strong> Uremia berat memengaruhi seluruh sistem tubuh.</li>
+          </ol>
+        </div>
+      `,
+      4: `
+        <h2>Bab IV. Etiologi, Faktor Risiko, dan Patofisiologi</h2>
+        <div class="mod-grid">
+          <div class="info-box">
+            <h4>8 Kelompok Etiologi PGK</h4>
+            <ul>
+              <li><strong>Metabolik &amp; Endokrin:</strong> Diabetes melitus (nefropati diabetik), gout, amiloidosis.</li>
+              <li><strong>Vaskular Hipertensif:</strong> Hipertensi kronis, nefrosklerosis, stenosis arteri renalis.</li>
+              <li><strong>Peradangan Glomerulus:</strong> Glomerulonefritis akut/kronis.</li>
+              <li><strong>Infeksi:</strong> Pielonefritis kronis, ISK berulang (mis. <em>Klebsiella pneumoniae</em>).</li>
+              <li><strong>Obstruktif (Postrenal):</strong> Batu ginjal (kalkuli), BPH, striktur uretra.</li>
+              <li><strong>Autoimun:</strong> Lupus eritematosus sistemik (lupus nefritis).</li>
+              <li><strong>Herediter/Kongenital:</strong> Penyakit ginjal polikistik (PKD).</li>
+              <li><strong>Nefropati Toksik:</strong> OAINS, aminoglikosida, kontras IV, logam berat.</li>
+            </ul>
+          </div>
+          <div class="info-box">
+            <h4>Hipotesis Nefron Utuh &amp; 3 Jalur Pathway</h4>
+            <p>Kenaikan kreatinin serum 2x lipat (mis. 0,6 menjadi 1,2 mg/dL) mencerminkan hilangnya ~50% nefron fungsional. Hiperfiltrasi kronis mengaktifkan RAAS dan memicu fibrosis/2&deg; FSGS:</p>
+            <ul>
+              <li><strong>Jalur 1 (Penurunan LFG):</strong> Ureum naik &rarr; mual/anoreksia; Fosfat naik &amp; Ca turun &rarr; <em>renal osteodystrophy</em>; H+ &amp; K+ tertahan &rarr; asidosis metabolik &amp; hiperkalemia.</li>
+              <li><strong>Jalur 2 (Proteinuria &amp; Retensi Na-Air):</strong> Hipoalbuminemia &rarr; tekanan onkotik turun &rarr; edema perifer, hipertensi, gagal jantung, edema paru.</li>
+              <li><strong>Jalur 3 (Penurunan EPO):</strong> Eritropoiesis menurun &rarr; anemia, kelelahan, intoleransi aktivitas.</li>
+            </ul>
+          </div>
+        </div>
+      `,
+      5: `
+        <h2>Bab V. Manifestasi Klinis, Komplikasi, dan Pemeriksaan Penunjang</h2>
+        <table>
+          <thead><tr><th>Sistem Organ</th><th>Tanda dan Gejala Klinis Khas pada ESRD</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Perkemihan</strong></td><td>Hematuria, albuminuria (urin berbusa), poliuria &rarr; nokturia &rarr; oliguria hingga anuria.</td></tr>
+            <tr><td><strong>Kardiovaskular</strong></td><td>Hipertensi, edema tungkai/periorbital/sakrum, distensi vena jugularis, <em>pericardial friction rub</em>, gagal jantung.</td></tr>
+            <tr><td><strong>Pernapasan</strong></td><td>Dispnea, ortopnea, ronki basah (<em>crackles</em>), pernapasan Kussmaul, pleuritis uremik.</td></tr>
+            <tr><td><strong>Gastrointestinal</strong></td><td>Anoreksia, mual, muntah, <em>uremic fetor</em> (napas bau amonia), rasa logam, ulserasi mukosa, perdarahan GI.</td></tr>
+            <tr><td><strong>Integumen &amp; Hematologi</strong></td><td>Kulit kering bersisik, warna abu-abu kecokelatan, <strong>pruritus uremik</strong>; konjungtiva anemis, ekimosis, epistaksis.</td></tr>
+            <tr><td><strong>Neurologis &amp; Muskuloskeletal</strong></td><td>Konfusi, tremor, asteriksis, <em>restless legs</em>, neuropati perifer, kejang; nyeri tulang, kram otot, <em>foot drop</em>.</td></tr>
+          </tbody>
+        </table>
+        <div class="info-box">
+          <h4>Temuan Diagnostik Kunci</h4>
+          <p><strong>Laboratorium:</strong> Kreatinin serum meningkat (indikator paling sensitif), rasio Ureum:Kreatinin normal ~20:1, hiperkalemia (&gt;5,0–5,5 mEq/L &rarr; gelombang T tinggi runcing pada EKG), AGD asidosis metabolik (pH &lt;7,35; HCO3- &lt;20 mEq/L), albumin &lt;3,5 g/dL.<br/>
+          <strong>USG Ginjal:</strong> Kedua ginjal mengecil (<em>contracted kidneys</em>) dengan korteks menipis dan parenkim hiperekoik.</p>
+        </div>
+      `,
+      6: `
+        <h2>Bab VI. Penatalaksanaan Medis, Konservatif, dan Pendekatan Paliatif</h2>
+        <div class="mod-grid">
+          <div class="info-box">
+            <h4>Terapi Konservatif &amp; Nutrisi</h4>
+            <ul>
+              <li><strong>Cairan Harian:</strong> Haluaran urin 24 jam sebelumnya + <strong>500–600 mL</strong>.</li>
+              <li><strong>Natrium (Garam):</strong> Dibatasi <strong>4–6 gram/hari</strong>.</li>
+              <li><strong>Kalium:</strong> Batasi pisang, jeruk, kentang, kacang-kacangan.</li>
+              <li><strong>Fosfor:</strong> Batasi susu, kuning telur, minuman kola; berikan <strong>kalsium karbonat</strong> bersama makanan (hindari antasida magnesium).</li>
+            </ul>
+          </div>
+          <div class="info-box">
+            <h4>Farmakologi &amp; Kewaspadaan Renal</h4>
+            <ul>
+              <li><strong>Anemia:</strong> rHuEPO (Epogen) 3x/minggu target Ht 33–38% (naik dalam 2–6 minggu); transfusi PRC hati-hati untuk koreksi segera.</li>
+              <li><strong>Asidosis:</strong> Natrium bikarbonat bila pH &lt;7,35 atau HCO3- &lt;20 mEq/L.</li>
+              <li><strong>Nyeri Paliatif:</strong> Hindari mutlak OAINS, morfin, dan kodein; gunakan parasetamol atau fentanil/hidromorfon dosis terukur.</li>
+              <li><strong>Pilihan Paliatif Lanjut:</strong> Perawatan konservatif komprehensif (non-dialisis) dan <em>withdrawal from dialysis</em> yang etis menuju kenyamanan menjelang ajal.</li>
+            </ul>
+          </div>
+        </div>
+      `,
+      7: `
+        <h2>Bab VII. Proses Asuhan Keperawatan Paliatif (SDKI, SLKI, SIKI &amp; ESAS-r: Renal)</h2>
+        <p>Pengkajian komprehensif meliputi 11 Pola Fungsional Gordon, pemeriksaan fisik head-to-toe, kepatenan akses AV shunt (palpasi <em>thrill</em> dan auskultasi <em>bruit</em>; larangan tensi/venipunktur pada lengan akses), serta skrining gejala <strong>ESAS-r: Renal</strong> (skala 0–10 pada 10 domain gejala).</p>
+        <table>
+          <thead><tr><th>Diagnosis (SDKI)</th><th>Luaran (SLKI)</th><th>Intervensi Utama (SIKI)</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Kesiapan Peningkatan Kesejahteraan Spiritual (D.0082)</strong></td><td>Status spiritual membaik: ketenangan batin, ibadah, dan makna hidup meningkat.</td><td>Dukungan spiritual: fasilitasi ibadah/doa, eksplorasi makna sakit, kolaborasi rohaniawan.</td></tr>
+            <tr><td><strong>Hipervolemia (D.0022)</strong></td><td>Keseimbangan cairan meningkat: edema turun, tidak ada ortopnea/ronki.</td><td>Manajemen hipervolemia: pantau intake-output, timbang BB tiap pagi, batasi cairan &amp; garam.</td></tr>
+            <tr><td><strong>Defisit Nutrisi (D.0019)</strong></td><td>Status nutrisi membaik: porsi makan naik, mual berkurang.</td><td>Manajemen nutrisi: porsi kecil tapi sering dalam keadaan hangat, <em>oral hygiene</em> sebelum makan.</td></tr>
+            <tr><td><strong>Intoleransi Aktivitas (D.0056)</strong></td><td>Toleransi aktivitas meningkat: kelelahan menurun.</td><td>Manajemen energi: jadwalkan aktivitas prioritas saat energi optimal, istirahat bertahap.</td></tr>
+            <tr><td><strong>Nyeri Kronis (D.0078)</strong></td><td>Tingkat nyeri menurun: kualitas tidur membaik.</td><td>Manajemen nyeri: relaksasi napas dalam, kompres hangat, kolaborasi analgetik aman ginjal.</td></tr>
+          </tbody>
+        </table>
+      `,
+      8: `
+        <h2>Bab VIII. Skenario Kasus Tuan B &amp; Lembar Kerja Klinis</h2>
+        <div class="info-box">
+          <h4>Skenario Kasus Tuan B (58 Tahun)</h4>
+          <p>Tuan B, usia 58 tahun, didiagnosis <strong>PGK Stadium 5 / Gagal Ginjal Stadium Terminal (LFG 11 mL/menit/1,73 m&sup2;)</strong> akibat nefropati diabetik dan hipertensi kronis, menjalani hemodialisis 2x/minggu. Keluhan: cepat lelah, gatal di seluruh tubuh, mual pagi hari, bengkak kedua pergelangan kaki, cemas memikirkan beban keluarga, dan sulit tidur; lebih tenang setelah berdoa dan didampingi istrinya.</p>
+          <p><strong>Hasil Pemeriksaan:</strong> TD 160/95 mmHg, konjungtiva anemis, Hb 8,2 g/dL, Ureum 148 mg/dL, Kreatinin 8,6 mg/dL, Kalium 5,6 mEq/L, Fosfat 6,4 mg/dL.</p>
+          <p><strong>Fokus Asuhan &amp; Teach-Back Keluarga:</strong> Mengendalikan hipervolemia dan risiko hiperkalemia, mengatasi pruritus uremik &amp; kelelahan, edukasi diet rendah kalium/fosfat serta cara minum kalsium karbonat bersama makan, perawatan AV shunt, dan penguatan koping spiritual bersama istri.</p>
+        </div>
+      `
+    };
+
+    function selectChapter(num, btnEl) {
+      document.querySelectorAll('.chap-btn').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      document.getElementById('chapterContent').innerHTML = MODULE_CHAPTERS[num] || '';
+    }
+
+    /* ==================== BANK 50 SOAL (TEORI & KASUS INTERPROFESIONAL) ==================== */
+    const ROLES = {
+      NURSE: { title: 'Perawat Paliatif &amp; Pasien', hat: '#ffffff', torso: '#0d9488', code: 'Ns', label: 'Ns. Ayu (Paliatif)', line: 'Mari kita evaluasi gejala dan kenyamanan pasien secara holistik.' },
+      DOCTOR: { title: 'Dokter Sp.PD-KGH &amp; Pasien', hat: '#0284c7', torso: '#f8fafc', textCol: '#0f172a', code: 'dr', label: 'dr. Hendra, Sp.PD', line: 'Perhatikan parameter klinis, laboratorium, dan patofisiologi ESRD.' },
+      HD_NURSE: { title: 'Perawat Unit Hemodialisis &amp; Pasien', hat: '#0ea5e9', torso: '#0369a1', code: 'HD', label: 'Ns. Bima (HD)', line: 'Keselamatan akses vaskular dan keseimbangan cairan intradialitik sangat krusial.' },
+      DIETITIAN: { title: 'Ahli Gizi Klinis &amp; Pasien', hat: '#16a34a', torso: '#15803d', code: 'Gz', label: 'Sari, S.Gz (Gizi)', line: 'Pengaturan protein, kalori, cairan, natrium, kalium, dan fosfat menjaga stabilitas pasien.' },
+      PHARMACIST: { title: 'Apoteker Klinis &amp; Pasien', hat: '#7c3aed', torso: '#6d28d9', code: 'Apt', label: 'Apt. Rini (Farmasi)', line: 'Waspadai penyesuaian dosis obat pada klirens ginjal yang menurun dan hindari nefrotoksin.' },
+      CHAPLAIN: { title: 'Rohaniawan / Ustadz &amp; Perawat Paliatif', hat: '#f59e0b', torso: '#b45309', code: 'Rh', label: 'Ust. Salman (Rohani)', line: 'Dukungan spiritual dan ketenangan batin memperkuat harapan serta koping keluarga.' }
+    };
+
+    const ALL_QUESTIONS = [
+      // BAGIAN A: 25 SOAL TEORI (1 - 25)
+      { id: 1, cat: 'TEORI', role: 'DOCTOR', q: '1. Menurut KDOQI, kelainan ginjal atau laju filtrasi glomerulus (LFG) kurang dari 60 mL/menit/1,73 m² dapat ditegakkan sebagai Penyakit Ginjal Kronis (PGK) apabila berlangsung selama:', opts: ['1 bulan', '2 bulan', '3 bulan atau lebih', '6 bulan', '12 bulan'], ans: 2, exp: 'PGK ditegakkan bila kelainan struktural/fungsional ginjal atau LFG < 60 mL/menit/1,73 m² berlangsung selama 3 bulan atau lebih, yang membedakannya dari gagal ginjal akut.' },
+      { id: 2, cat: 'TEORI', role: 'DOCTOR', q: '2. Seorang pasien memiliki LFG 52 mL/menit/1,73 m² yang menetap lebih dari tiga bulan. Berdasarkan klasifikasi KDOQI, pasien tersebut berada pada:', opts: ['Stadium 2', 'Stadium 3a', 'Stadium 3b', 'Stadium 4', 'Stadium 5'], ans: 1, exp: 'LFG 45–59 mL/menit/1,73 m² termasuk Stadium 3a (penurunan ringan sampai sedang).' },
+      { id: 3, cat: 'TEORI', role: 'DOCTOR', q: '3. Penyebab utama asidosis metabolik pada PGK adalah:', opts: ['Peningkatan ekskresi bikarbonat melalui urin', 'Tubulus ginjal tidak mampu mengekskresikan amonia dan ion H+ serta gagal mereabsorpsi bikarbonat', 'Peningkatan sekresi aldosteron yang berlebihan', 'Hiperventilasi kompensatorik akibat anemia', 'Kehilangan natrium melalui diare kronis'], ans: 1, exp: 'Tubulus yang rusak gagal mengekskresikan ion H+ dan amonia serta gagal mereabsorpsi HCO3-, sehingga asam menumpuk dan memicu pernapasan Kussmaul.' },
+      { id: 4, cat: 'TEORI', role: 'DOCTOR', q: '4. Di antara hormon berikut, yang diproduksi oleh ginjal adalah:', opts: ['Insulin', 'Glukagon', 'Hormon pertumbuhan', 'Eritropoietin', 'Kortisol'], ans: 3, exp: 'Ginjal memproduksi eritropoietin (EPO), renin, dan bentuk aktif vitamin D (kalsitriol).' },
+      { id: 5, cat: 'TEORI', role: 'NURSE', q: '5. Anemia pada PGK terutama disebabkan oleh:', opts: ['Defisiensi eritropoietin akibat kerusakan ginjal', 'Peningkatan produksi sel darah merah di sumsum tulang', 'Kelebihan kalsitriol dalam darah', 'Hipertrofi nefron yang sehat', 'Diet tinggi protein yang berlebihan'], ans: 0, exp: 'Kerusakan parenkim ginjal menurunkan sekresi eritropoietin yang merangsang eritropoiesis di sumsum tulang.' },
+      { id: 6, cat: 'TEORI', role: 'DOCTOR', q: '6. Proteinuria pada PGK terjadi terutama karena:', opts: ['Peningkatan sekresi glukosa oleh tubulus proksimal', 'Kelebihan reabsorpsi natrium oleh tubulus distal', 'Peningkatan produksi renin oleh sel jukstaglomerular', 'Kenaikan tekanan osmotik plasma', 'Kerusakan sawar filtrasi glomerulus sehingga protein plasma lolos ke dalam filtrat'], ans: 4, exp: 'Hiperfiltrasi dan rusaknya muatan negatif membran filtrasi glomerulus menyebabkan protein plasma lolos ke urin.' },
+      { id: 7, cat: 'TEORI', role: 'DOCTOR', q: '7. Pada fase penurunan cadangan ginjal (diminished renal reserve), persentase kehilangan fungsi nefron yang umumnya terjadi adalah:', opts: ['10 sampai 20%', '20 sampai 40%', '40 sampai 75%', '75 sampai 90%', 'Lebih dari 90%'], ans: 2, exp: 'Pada diminished renal reserve (hilang 40–75% nefron), kompensasi nefron utuh menjaga homeostasis sehingga pasien belum bergejala.' },
+      { id: 8, cat: 'TEORI', role: 'NURSE', q: '8. Gejala khas pada fase insufisiensi renal (kehilangan fungsi sekitar 75 sampai 90%) adalah:', opts: ['Hiperkalemia berat dengan aritmia', 'Edema paru akut', 'Kejang umum', 'Poliuria dan nokturia akibat hilangnya kemampuan memekatkan urin', 'Ikterus akibat gangguan hati'], ans: 3, exp: 'Hilangnya kemampuan memekatkan urin pada fase insufisiensi renal menimbulkan poliuria dan nokturia.' },
+      { id: 9, cat: 'TEORI', role: 'DOCTOR', q: '9. Ketika sebagian nefron rusak, mekanisme kompensasi pada hipotesis nefron utuh ditandai dengan:', opts: ['Hipertrofi dan hiperfiltrasi nefron yang masih sehat untuk mempertahankan laju filtrasi total', 'Penurunan aliran darah ke ginjal secara permanen', 'Penghentian produksi urin secara tiba-tiba', 'Peningkatan kalsium serum tanpa batas', 'Penghentian fungsi tubulus kolektivus'], ans: 0, exp: 'Nefron yang masih sehat mengalami hipertrofi struktural dan hiperfiltrasi kompensatorik.' },
+      { id: 10, cat: 'TEORI', role: 'DOCTOR', q: '10. Kelompok etiologi PGK yang termasuk penyakit ginjal obstruktif (postrenal) adalah:', opts: ['Glomerulonefritis akut', 'Batu ginjal (kalkuli) dan pembesaran prostat', 'Lupus eritematosus sistemik', 'Penyakit ginjal polikistik', 'Diabetes melitus tidak terkontrol'], ans: 1, exp: 'Batu ginjal dan pembesaran prostat menghambat aliran keluar urin sehingga memicu hidronefrosis dan atrofi nefron.' },
+      { id: 11, cat: 'TEORI', role: 'PHARMACIST', q: '11. Berikut ini termasuk zat nefrotoksik yang harus dihindari pada PGK, KECUALI:', opts: ['OAINS (NSAID)', 'Aminoglikosida', 'Media kontras intravena', 'Penyalahgunaan analgesik', 'Parasetamol sesuai dosis terukur'], ans: 4, exp: 'OAINS, aminoglikosida, dan kontras IV memperberat kerusakan ginjal; parasetamol dosis terukur dapat digunakan sesuai kolaborasi medis.' },
+      { id: 12, cat: 'TEORI', role: 'NURSE', q: '12. Menurut modul, faktor berikut TIDAK termasuk faktor yang mempercepat timbulnya atau progresivitas PGK:', opts: ['Diabetes melitus yang tidak terkontrol', 'Riwayat penyakit ginjal dalam keluarga', 'Aktivitas fisik yang teratur', 'Usia lanjut', 'Kebiasaan merokok'], ans: 2, exp: 'Aktivitas fisik teratur merupakan upaya pencegahan PGK, bukan faktor pemicu.' },
+      { id: 13, cat: 'TEORI', role: 'NURSE', q: '13. Bau napas seperti amonia (uremic fetor) pada pasien ESRD terjadi karena:', opts: ['Ureum di saliva dan saluran cerna diubah menjadi amonia oleh bakteri', 'Peningkatan produksi keton akibat puasa', 'Infeksi paru yang menghasilkan gas', 'Perdarahan saluran cerna yang berlangsung lama', 'Konsumsi makanan berbumbu tajam'], ans: 0, exp: 'Ureum yang tinggi dalam saliva dipecah oleh bakteri menjadi amonia sehingga napas berbau amonia.' },
+      { id: 14, cat: 'TEORI', role: 'NURSE', q: '14. Pasien ESRD mengeluh rasa terbakar pada kedua telapak kaki dan kaki terasa gelisah ingin digerakkan. Gejala ini paling berkaitan dengan:', opts: ['Artritis reumatoid', 'Anemia berat', 'Hiperkalemia', 'Neuropati perifer akibat penumpukan toksin uremik', 'Trombosis vena dalam'], ans: 3, exp: 'Neuropati perifer dan restless legs syndrome disebabkan penumpukan toksin uremik dan gangguan elektrolit.' },
+      { id: 15, cat: 'TEORI', role: 'NURSE', q: '15. Gatal hebat (pruritus uremik) pada ESRD paling berkaitan dengan mekanisme:', opts: ['Peningkatan kadar kalium dalam kulit', 'Penumpukan kristal kalsium-fosfat dan toksin uremik pada jaringan subkutan', 'Kekurangan vitamin C', 'Dehidrasi berat akibat diuresis osmotik', 'Infeksi jamur pada kulit'], ans: 1, exp: 'Penumpukan kristal kalsium-fosfat, toksin uremik, dan atrofi kelenjar keringat memicu pruritus uremik.' },
+      { id: 16, cat: 'TEORI', role: 'DOCTOR', q: '16. Pericardial friction rub pada pasien ESRD menunjukkan adanya:', opts: ['Gagal ginjal akut yang dapat pulih', 'Hipoksia berat pada otot jantung', 'Anemia berat', 'Hiperkalemia ringan', 'Peradangan kantung perikardium akibat iritasi toksin uremik'], ans: 4, exp: 'Friction rub perikardial menandakan perikarditis uremik yang dapat berlanjut menjadi efusi perikardial dan tamponade jantung.' },
+      { id: 17, cat: 'TEORI', role: 'DOCTOR', q: '17. Gambaran USG ginjal yang paling khas pada PGK lanjut adalah:', opts: ['Ukuran ginjal membesar dengan korteks tebal', 'Ginjal normal dengan batu besar', 'Ukuran ginjal mengecil (contracted) dengan korteks menipis dan parenkim hiperekoik', 'Massa padat tunggal di kutub atas ginjal', 'Cairan bebas di rongga pleura'], ans: 2, exp: 'Contracted kidneys dengan korteks menipis dan parenkim hiperekoik membedakan PGK kronis dari gagal ginjal akut.' },
+      { id: 18, cat: 'TEORI', role: 'DOCTOR', q: '18. Pemeriksaan laboratorium yang paling sensitif untuk menilai penurunan fungsi ginjal adalah:', opts: ['Kadar kreatinin serum', 'Kadar glukosa darah puasa', 'Kadar hemoglobin', 'Kadar kalium dalam urin', 'Jumlah leukosit'], ans: 0, exp: 'Kreatinin diproduksi konstan dari metabolisme otot sehingga lebih sensitif mencerminkan penurunan fungsi nefron dibanding BUN.' },
+      { id: 19, cat: 'TEORI', role: 'DIETITIAN', q: '19. Rasio ureum terhadap kreatinin darah normalnya sekitar 20:1. Rasio ini dapat meningkat pada kondisi berikut, KECUALI:', opts: ['Perdarahan saluran cerna', 'Demam', 'Obstruksi saluran kemih', 'Diet rendah protein yang ketat', 'Pengobatan steroid'], ans: 3, exp: 'Diet rendah protein menurunkan pembentukan ureum sehingga rasio ureum:kreatinin justru cenderung menurun.' },
+      { id: 20, cat: 'TEORI', role: 'DIETITIAN', q: '20. Tujuan utama terapi konservatif pada PGK adalah:', opts: ['Menghilangkan kebutuhan dialisis sepenuhnya', 'Memperlambat penurunan fungsi ginjal, meminimalkan akumulasi toksin, dan menjaga keseimbangan cairan serta elektrolit', 'Meningkatkan LFG hingga kembali normal', 'Menggantikan fungsi ginjal secara permanen', 'Menghentikan produksi urin'], ans: 1, exp: 'Terapi konservatif memperlambat progresivitas PGK, meringankan beban toksin azotemia, serta menjaga status nutrisi dan keseimbangan cairan-elektrolit.' },
+      { id: 21, cat: 'TEORI', role: 'PHARMACIST', q: '21. Target hematokrit yang umumnya dicapai dengan terapi eritropoietin (Epogen) pada pasien PGK adalah:', opts: ['15 sampai 20%', '20 sampai 25%', '25 sampai 30%', '28 sampai 32%', '33 sampai 38%'], ans: 4, exp: 'Epogen diberikan IV/SC 3x seminggu untuk mencapai target hematokrit 33–38% dalam waktu 2–6 minggu.' },
+      { id: 22, cat: 'TEORI', role: 'HD_NURSE', q: '22. Efek samping terapi eritropoietin yang perlu dipantau pada pasien hemodialisis adalah:', opts: ['Hipertensi dan pembekuan akses vaskular', 'Hipoglikemia berat', 'Penurunan tekanan darah mendadak', 'Diare kronis', 'Hipokalsemia berat'], ans: 0, exp: 'Epogen dapat memicu hipertensi dan meningkatkan pembekuan di akses vaskular, sehingga tekanan darah dan dosis heparin perlu dipantau.' },
+      { id: 23, cat: 'TEORI', role: 'NURSE', q: '23. Menurut modul, perawatan paliatif pada gagal ginjal terminal sebaiknya:', opts: ['Hanya diberikan pada pasien yang sudah berada di tahap menjelang ajal', 'Menggantikan seluruh terapi kuratif dan dialisis', 'Diintegrasikan sejak dini bersamaan dengan terapi kuratif maupun terapi pengganti ginjal', 'Diberikan setelah transplantasi ginjal gagal', 'Hanya berfokus pada pengendalian nyeri'], ans: 2, exp: 'Perawatan paliatif diintegrasikan sejak dini berjalan bersama terapi kuratif atau terapi pengganti ginjal untuk menjaga kualitas hidup.' },
+      { id: 24, cat: 'TEORI', role: 'DIETITIAN', q: '24. Dalam penelitian Naalweh dkk. (2017) pada pasien hemodialisis di Palestina, tingkat kepatuhan terendah tercatat pada:', opts: ['Kepatuhan minum obat', 'Kehadiran pada sesi hemodialisis', 'Pembatasan cairan', 'Pembatasan diet', 'Pemeriksaan laboratorium rutin'], ans: 3, exp: 'Kepatuhan diet tercatat paling rendah (24%), diikuti pembatasan cairan (31%), kehadiran HD (52%), dan kepatuhan obat (81%).' },
+      { id: 25, cat: 'TEORI', role: 'CHAPLAIN', q: '25. Diagnosis keperawatan Kesiapan Peningkatan Kesejahteraan Spiritual (SDKI D.0082) pada pasien PGK paling tepat digunakan ketika:', opts: ['Pasien menolak seluruh terapi karena tidak menerima penyakitnya', 'Pasien memiliki pola keyakinan dan hubungan spiritual yang baik dan ingin ditingkatkan lebih lanjut', 'Pasien tidak mampu berdoa karena nyeri berat', 'Pasien mengalami krisis spiritual yang memerlukan rujukan psikiatri', 'Pasien mengalami gangguan persepsi nilai hidup akibat gangguan kognitif'], ans: 1, exp: 'SDKI D.0082 digunakan bila pola spiritual pasien sudah baik/adaptif dan siap diperkuat melalui fasilitasi ibadah dan dukungan rohani.' },
+
+      // BAGIAN B: 25 SOAL KASUS INTERPROFESIONAL (26 - 50)
+      { id: 26, cat: 'KASUS', role: 'HD_NURSE', q: '26. Tn. R (55 th) menjalani hemodialisis 2x/minggu. Berat badannya naik 3,5 kg sejak sesi terakhir, mengeluh ortopnea (tidur 2 bantal), dan kedua kaki bengkak. Tindakan keperawatan prioritas yang paling tepat adalah:', opts: ['Membatasi asupan cairan dan natrium, menimbang berat badan setiap hari, dan melaporkan kenaikan berat badan ke tim dialisis', 'Memberikan minum sebanyak-banyaknya agar ginjal bekerja lebih baik', 'Menganjurkan istirahat total tanpa pembatasan cairan', 'Memberikan makanan tinggi garam agar tekanan darah stabil', 'Menunda pemeriksaan berat badan hingga sesi dialisis berikutnya'], ans: 0, exp: 'Kenaikan BB antardialisis 3,5 kg disertai ortopnea dan edema menunjukkan hipervolemia; batasi cairan-natrium, pantau BB harian, dan kolaborasi ultrafiltrasi.' },
+      { id: 27, cat: 'KASUS', role: 'PHARMACIST', q: '27. Tn. B (62 th, ESRD) mengeluh nyeri pinggang dan nyeri tulang berat (skala 7). Dokter berkolaborasi dengan apoteker dan perawat memilih analgesik. Pilihan yang paling aman untuk fungsi ginjalnya adalah:', opts: ['Ibuprofen 400 mg tiap 6 jam', 'Diklofenak 50 mg', 'Kodein 30 mg tiap 4 jam', 'Morfin dosis rutin tanpa penyesuaian', 'Fentanil atau hidromorfon dosis terukur sesuai kolaborasi medis'], ans: 4, exp: 'OAINS nefrotoksik dan morfin/kodein memiliki metabolit aktif yang menumpuk pada gagal ginjal; fentanil atau hidromorfon dosis terukur lebih aman.' },
+      { id: 28, cat: 'KASUS', role: 'NURSE', q: '28. Ny. C (48 th, pasien hemodialisis) mengeluh gatal hebat dan kulit kering hingga muncul luka kecil akibat garukan. Tindakan nonfarmakologis yang paling tepat adalah:', opts: ['Membiarkan kuku tetap panjang agar dapat menggaruk dengan kuat', 'Memotong kuku pendek dan menjaga kebersihan kuku', 'Mandi dengan air panas agar kulit lebih bersih', 'Memakai sabun keras setiap hari', 'Memakai pakaian ketat agar kulit terlindung'], ans: 1, exp: 'Kuku pendek dan bersih mencegah ekskoriasi serta infeksi sekunder, disertai pelembap bebas pewangi dan mandi air suam-suam kuku.' },
+      { id: 29, cat: 'KASUS', role: 'DIETITIAN', q: '29. Ny. P (44 th, pasien hemodialisis) memiliki kalium serum 6,1 mEq/L dan mengaku rutin makan pisang serta jus jeruk. Edukasi ahli gizi dan perawat yang paling tepat adalah:', opts: ['Memperbanyak pisang dan jeruk untuk menjaga energi', 'Minum susu 1 liter setiap hari untuk memperkuat tulang', 'Membatasi pisang, jeruk, kentang, dan kacang-kacangan, serta memenuhi energi dari karbohidrat dan lemak', 'Makan dua butir kuning telur setiap pagi', 'Menambah garam pada makanan agar rasanya lebih enak'], ans: 2, exp: 'Pisang, jeruk, kentang, dan kacang tinggi kalium yang memicu aritmia; energi dipenuhi dari karbohidrat dan lemak.' },
+      { id: 30, cat: 'KASUS', role: 'DOCTOR', q: '30. Tn. G (58 th, ESRD) mengeluh lemah otot dan jantung berdebar dengan hasil kalium serum 6,8 mEq/L. Tindakan keperawatan yang paling tepat adalah:', opts: ['Menunggu hingga jadwal dialisis berikutnya tanpa tindakan', 'Memberikan minum banyak untuk membuang kalium', 'Memberikan makanan tinggi kalium agar elektrolit seimbang', 'Segera melaporkan ke dokter dan menyiapkan pemeriksaan EKG untuk menilai risiko aritmia', 'Memijat otot pasien agar kalium berpindah ke dalam sel'], ans: 3, exp: 'Hiperkalemia berat (6,8 mEq/L) dengan kelemahan otot dan palpitasi berisiko henti jantung; segera lapor dokter dan siapkan EKG.' },
+      { id: 31, cat: 'KASUS', role: 'HD_NURSE', q: '31. Ny. T (40 th, pasien hemodialisis dengan AV shunt di lengan kiri) tidak lagi teraba getaran (thrill) pada fistulanya sejak pagi. Tindakan yang paling tepat adalah:', opts: ['Segera melaporkan ke unit dialisis atau dokter karena hilangnya getaran menunjukkan kemungkinan masalah pada akses', 'Memijat fistula agar getaran kembali', 'Menunggu sampai besok untuk memeriksa ulang', 'Mengikat ketat lengan agar aliran darah stabil', 'Mengukur tekanan darah pada lengan tersebut untuk memastikan kondisinya'], ans: 0, exp: 'Hilangnya thrill dan bruit menandakan kemungkinan sumbatan/trombosis AV shunt yang membutuhkan penanganan darurat.' },
+      { id: 32, cat: 'KASUS', role: 'NURSE', q: '32. Tn. K (78 th, PGK stadium 5 dengan gagal jantung dan frailty berat) memilih perawatan konservatif non-dialisis setelah berdiskusi bersama dokter dan keluarga. Peran perawat paliatif yang paling tepat adalah:', opts: ['Membawa pasien ke unit dialisis karena dialisis wajib dilakukan', 'Menghentikan pemantauan karena pasien tidak menjalani dialisis', 'Menyerahkan semua keputusan kepada keluarga tanpa pendampingan', 'Menganjurkan diet tinggi protein agar kekuatan pulih', 'Mengendalikan gejala uremik secara optimal, mendukung diskusi tujuan perawatan, dan memberi dukungan psikospiritual'], ans: 4, exp: 'Perawatan konservatif komprehensif berfokus pada kendali gejala uremik optimal, kenyamanan, dan dukungan psikospiritual tanpa dialisis.' },
+      { id: 33, cat: 'KASUS', role: 'DOCTOR', q: '33. Tn. J (52 th, ESRD) datang dengan Hb 6,5 g/dL, lemas berat, dan sesak saat berbicara. Dokter memberikan epoetin. Pernyataan perawat yang paling tepat adalah:', opts: ['Epoetin akan menaikkan Hb hari ini, jadi pasien tidak perlu tindakan lain', 'Epoetin membutuhkan 2 sampai 6 minggu untuk menaikkan hematokrit, sehingga koreksi segera mungkin memerlukan transfusi PRC yang diberikan dengan hati-hati', 'Pasien cukup diberi vitamin C untuk menaikkan Hb', 'Pasien cukup diberi makanan tinggi protein dan tidak perlu transfusi', 'Transfusi tidak boleh dilakukan pada pasien ESRD dalam kondisi apa pun'], ans: 1, exp: 'Epoetin memerlukan 2–6 minggu untuk menaikkan hematokrit, sehingga anemia simtomatik berat memerlukan transfusi PRC secara hati-hati.' },
+      { id: 34, cat: 'KASUS', role: 'NURSE', q: '34. Tn. R (60 th, PGK stadium 5) berkata: "Saya merasa menjadi beban bagi istri dan anak-anak, saya tidak lagi berguna sebagai kepala keluarga." Diagnosis keperawatan yang paling sesuai adalah:', opts: ['Kesiapan peningkatan kesejahteraan spiritual', 'Hipervolemia', 'Harga diri rendah situasional', 'Defisit nutrisi', 'Nyeri kronis'], ans: 2, exp: 'Perasaan tidak berguna dan menjadi beban keluarga akibat perubahan peran mencerminkan harga diri rendah situasional.' },
+      { id: 35, cat: 'KASUS', role: 'DIETITIAN', q: '35. Tn. D (pasien ESRD) memiliki produksi urin dalam 24 jam sebelumnya sebanyak 200 mL. Berapa perkiraan asupan cairan harian yang dianjurkan?', opts: ['2000 mL', '1000 mL', '500 mL', '700 sampai 800 mL', '3000 mL'], ans: 3, exp: 'Asupan cairan harian = haluaran urin 24 jam (200 mL) + 500–600 mL = 700 sampai 800 mL/hari.' },
+      { id: 36, cat: 'KASUS', role: 'PHARMACIST', q: '36. Tn. P (50 th, PGK stadium 5) mendapat kalsium karbonat untuk menurunkan kadar fosfat. Kapan obat tersebut sebaiknya diminum?', opts: ['Diminum bersama makanan agar efektif mengikat fosfat dari makanan', 'Diminum saat perut kosong, satu jam sebelum makan', 'Diganti dengan antasida berbasis magnesium agar lebih kuat', 'Diminum hanya saat tubuh terasa gatal', 'Dihentikan karena kalsium selalu berbahaya bagi ginjal'], ans: 0, exp: 'Pengikat fosfat seperti kalsium karbonat harus diminum bersama makanan agar mengikat fosfat makanan di saluran cerna.' },
+      { id: 37, cat: 'KASUS', role: 'NURSE', q: '37. Tn. Q (ESRD dengan ensefalopati uremik) tiba-tiba mengalami kejang di ruang perawatan. Prioritas tindakan perawat adalah:', opts: ['Menahan tubuh pasien agar tidak bergerak', 'Memasukkan sendok ke dalam mulut pasien', 'Melindungi kepala dari cedera, memberi bantalan pada sisi tempat tidur, dan mencatat onset, tipe, serta durasi kejang', 'Memberikan minum agar pasien tidak dehidrasi', 'Menunggu kejang berhenti tanpa tindakan apa pun'], ans: 2, exp: 'Keselamatan pasien (lindungi kepala, bantalan side rails) serta observasi waktu, jenis, dan durasi kejang adalah prioritas utama.' },
+      { id: 38, cat: 'KASUS', role: 'NURSE', q: '38. Ny. F (46 th, PGK stadium 5) mengeluh sesak napas terutama saat berbaring dan sering terbangun malam hari karena sesak. Posisi yang paling tepat adalah:', opts: ['Telentang datar tanpa bantal', 'Tengkurap', 'Posisi trendelenburg', 'Berbaring miring ke kiri tanpa bantal', 'Posisi semi-Fowler atau high-Fowler disertai pembatasan cairan dan natrium'], ans: 4, exp: 'Posisi semi-Fowler atau high-Fowler mengoptimalkan ekspansi paru pada dispnea/ortopnea akibat kelebihan cairan.' },
+      { id: 39, cat: 'KASUS', role: 'NURSE', q: '39. Ny. G (50 th, pasien hemodialisis) mengeluh lelah setiap hari dan tidak mampu menyelesaikan pekerjaan rumah. Intervensi manajemen energi yang paling tepat adalah:', opts: ['Melakukan semua aktivitas sekaligus pada pagi hari', 'Menjadwalkan aktivitas prioritas saat energi optimal serta menyisipkan istirahat secara bertahap', 'Menghindari semua aktivitas fisik agar tidak lelah sama sekali', 'Memberi kopi dosis tinggi agar tidak mengantuk', 'Meminta pasien berolahraga berat setiap hari'], ans: 1, exp: 'Konservasi energi dilakukan dengan menjadwalkan aktivitas prioritas saat energi optimal dan menyisipkan istirahat.' },
+      { id: 40, cat: 'KASUS', role: 'NURSE', q: '40. Istri Tn. H (47 th) mengatakan kewalahan merawat suaminya di rumah dan belum tahu cara mengatur jadwal dialisis serta diet. Diagnosis keperawatan keluarga yang paling sesuai adalah:', opts: ['Hipervolemia', 'Nyeri kronis', 'Defisit nutrisi', 'Kesiapan peningkatan koping keluarga', 'Intoleransi aktivitas'], ans: 3, exp: 'Keluarga yang berupaya mendampingi pasien namun kewalahan memerlukan dukungan koping keluarga dan edukasi terstruktur.' },
+      { id: 41, cat: 'KASUS', role: 'HD_NURSE', q: '41. Tn. N (55 th, pasien hemodialisis) sering minum melebihi anjuran dan tidak pernah menimbang berat badan di rumah. Intervensi edukasi yang paling tepat adalah:', opts: ['Menimbang berat badan setiap hari pada waktu yang sama dan mencatat asupan cairan harian', 'Menimbang berat badan hanya saat kontrol ke dokter', 'Minum sebanyak-banyaknya setiap kali merasa haus', 'Tidak perlu mencatat asupan cairan selama dialisis berjalan baik', 'Menambah garam pada makanan agar cairan tidak mudah keluar'], ans: 0, exp: 'Penimbangan BB harian pada waktu yang sama dan pencatatan cairan membantu mendeteksi retensi cairan secara dini.' },
+      { id: 42, cat: 'KASUS', role: 'HD_NURSE', q: '42. Ny. O (58 th, pasien hemodialisis dengan AV shunt di lengan kiri) datang kontrol ke puskesmas. Perawat hendak mengukur tekanan darah. Tindakan yang paling tepat adalah:', opts: ['Mengukur tekanan darah di lengan kiri karena lebih mudah diraba', 'Mengukur tekanan darah di lengan kiri sambil memeriksa thrill', 'Mengukur tekanan darah di lengan kanan dan menghindari lengan kiri yang terpasang akses', 'Mengikat manset sedikit di atas fistula untuk membaca tekanan', 'Menyuntik obat melalui lengan kiri sebagai pemeriksaan rutin'], ans: 2, exp: 'Lengan yang terpasang akses vaskular dilarang digunakan untuk pengukuran tekanan darah maupun pengambilan darah.' },
+      { id: 43, cat: 'KASUS', role: 'CHAPLAIN', q: '43. Tn. Z (65 th, beragama Islam) menjalani hemodialisis dan menginginkan bimbingan ustadz. Perawat paliatif sebaiknya:', opts: ['Menolak permintaan karena di luar wewenang perawat', 'Menganjurkan pasien menunda kegiatan spiritual selama dialisis', 'Mengambil alih peran rohaniawan dan memberikan ceramah sendiri', 'Mengabaikan kebutuhan spiritual karena fokus pada terapi medis', 'Berkolaborasi dengan rohaniawan atau ustadz sesuai keyakinan pasien serta memfasilitasi ibadah'], ans: 4, exp: 'Kolaborasi interprofesional dengan rohaniawan sesuai keyakinan pasien memperkuat dukungan spiritual dan ketenangan batin.' },
+      { id: 44, cat: 'KASUS', role: 'DOCTOR', q: '44. Keluarga Ny. X bertanya kepada dokter dan perawat tentang transplantasi ginjal. Informasi yang paling akurat adalah:', opts: ['Transplantasi selalu lebih mahal daripada dialisis seumur hidup', 'Keberhasilan lebih tinggi bila transplantasi dari donor hidup dilakukan sebelum dialisis dimulai, dan biayanya sekitar sepertiga biaya dialisis', 'Transplantasi hanya dapat dilakukan bila pasien berusia di bawah 20 tahun', 'Transplantasi tidak memberi perbaikan kualitas hidup dibanding dialisis', 'Donor ginjal harus selalu berasal dari saudara kandung'], ans: 1, exp: 'Transplantasi donor hidup sebelum dialisis memiliki tingkat keberhasilan lebih tinggi dan biaya pemeliharaannya sekitar sepertiga biaya dialisis.' },
+      { id: 45, cat: 'KASUS', role: 'NURSE', q: '45. Perawat ingin menilai beban gejala multidimensi pasien ginjal secara terstandar dan berulang. Instrumen yang paling tepat digunakan adalah:', opts: ['Skala Glasgow Coma Scale', 'Indeks Barthel', 'Skala Braden', 'Edmonton Symptom Assessment System Revised: Renal (ESAS-r: Renal)', 'Mini-Mental State Examination'], ans: 3, exp: 'ESAS-r: Renal menilai 10 domain gejala fisik dan psikologis pasien ginjal pada skala 0 sampai 10.' },
+      { id: 46, cat: 'KASUS', role: 'DOCTOR', q: '46. Tn. W (58 th, ESRD) menyatakan dengan jelas bahwa beban dialisis sudah melampaui manfaatnya dan ingin menghentikan dialisis. Langkah etis yang tepat adalah:', opts: ['Memastikan kapasitas pengambilan keputusan pasien (atau arahan lanjutan keluarga), berdiskusi bersama tim, lalu beralih ke perawatan kenyamanan bila keputusan final', 'Menolak keinginan pasien karena penghentian dialisis selalu dilarang', 'Menghentikan dialisis tanpa diskusi dengan dokter dan keluarga', 'Memaksa pasien tetap menjalani dialisis dengan sanksi administratif', 'Mengabaikan keinginan pasien dan menunda keputusan sampai pasien tidak sadar'], ans: 0, exp: 'Penghentian dialisis dievaluasi melalui kapasitas keputusan pasien, diskusi tim-pasien-keluarga, lalu transisi ke perawatan kenyamanan akhir hayat.' },
+      { id: 47, cat: 'KASUS', role: 'NURSE', q: '47. Keluarga Ny. Y (pasien ESRD) telah diberi edukasi tanda bahaya. Keluhan berikut yang paling harus segera dilaporkan ke fasilitas kesehatan adalah:', opts: ['Gatal ringan di kedua lengan setelah mandi', 'Lelah ringan setelah sesi hemodialisis', 'Sesak napas mendadak saat berbaring atau terbangun malam hari karena sesak', 'Mulut sedikit kering di siang hari', 'Mengantuk sebentar setelah makan siang'], ans: 2, exp: 'Ortopnea atau sesak mendadak menandakan kelebihan cairan berat atau edema paru yang membutuhkan penanganan segera.' },
+      { id: 48, cat: 'KASUS', role: 'DOCTOR', q: '48. Ny. U (50 th, PGK stadium 5) bernapas cepat dan dalam (Kussmaul) dengan hasil AGD: pH 7,28, HCO3- 17 mEq/L, PCO2 menurun. Interpretasi dan tindakan yang paling tepat adalah:', opts: ['Alkalosis respiratorik; berikan obat penenang', 'Alkalosis metabolik; hentikan pemberian cairan', 'Asidosis respiratorik; berikan oksigen tinggi saja', 'Asidosis metabolik tidak terkompensasi; hentikan semua obat', 'Asidosis metabolik dengan kompensasi respiratorik; pantau pola napas dan kolaborasi koreksi alkali sesuai indikasi'], ans: 4, exp: 'pH < 7,35, HCO3- < 20 mEq/L, dan PCO2 menurun menunjukkan asidosis metabolik terkompensasi sebagian oleh hiperventilasi.' },
+      { id: 49, cat: 'KASUS', role: 'DIETITIAN', q: '49. Ny. Z (42 th, pasien hemodialisis) memiliki albumin serum 2,8 g/dL, hanya menghabiskan setengah porsi makan, dan BB turun 4 kg dalam 2 bulan. Diagnosis keperawatan prioritas yang paling sesuai adalah:', opts: ['Hipervolemia', 'Defisit nutrisi', 'Intoleransi aktivitas', 'Nyeri kronis', 'Kesiapan peningkatan koping keluarga'], ans: 1, exp: 'Hipoalbuminemia (2,8 g/dL), anoreksia, dan penurunan berat badan bermakna menunjukkan defisit nutrisi / malnutrisi energi-protein.' },
+      { id: 50, cat: 'KASUS', role: 'PHARMACIST', q: '50. Tn. Y (76 th, ESRD) mendapat resep obat yang sebagian besar dieliminasi melalui ginjal. Pertimbangan keperawatan gerontologis dan farmasi klinis yang paling tepat adalah:', opts: ['Memberikan dosis sama seperti dewasa muda agar obat efektif', 'Menghentikan semua obat karena fungsi ginjal sudah tidak ada', 'Memberikan obat tanpa memantau efek samping karena lansia dianggap lebih tahan obat', 'Meminta penyesuaian dosis yang ketat, memantau efek toksik, dan memantau komorbiditas kardiovaskular serta serebrovaskular secara berkala', 'Mengganti obat dengan ramuan herbal tanpa konsultasi'], ans: 3, exp: 'Pada lansia dengan ESRD, penurunan klirens renal meningkatkan risiko toksisitas obat sehingga perlu penyesuaian dosis ketat.' }
+    ];
+
+    /* ==================== LOGIKA KUIS & ANIMASI ROBLOX ==================== */
+    let activeQuestions = [];
+    let currentIdx = 0;
+    let userAnswers = {};
+    let scorePoints = 0;
+    let streakCount = 0;
+    let timerSeconds = 0;
+    let timerInterval = null;
+    let studentMeta = { nama: '', nim: '', kelas: '', mode: 'ALL' };
+
+    const STORAGE_KEY = 'ikr_paliatif_esrd_leaderboard_v1';
+
+    function showMainTab(tabName) {
+      document.getElementById('viewModul').classList.toggle('hidden', tabName !== 'modul');
+      document.getElementById('viewKuis').classList.toggle('hidden', tabName !== 'kuis');
+      document.getElementById('viewBoard').classList.toggle('hidden', tabName !== 'board');
+
+      document.getElementById('navModul').classList.toggle('active', tabName === 'modul');
+      document.getElementById('navKuis').classList.toggle('active', tabName === 'kuis');
+      document.getElementById('navBoard').classList.toggle('active', tabName === 'board');
+
+      if (tabName === 'board') renderLeaderboard();
+    }
+
+    function buildRobloxCharacterHTML(opts, stateClass = 'idle') {
+      const txtCol = opts.textCol || '#ffffff';
+      return `
+        <div class="rbx-char ${stateClass}">
+          <div class="rbx-hat" style="background:${opts.hat};border:1px solid rgba(0,0,0,0.2);"></div>
+          <div class="rbx-head"><div class="rbx-eyes"><span></span><span></span></div><div class="rbx-mouth"></div></div>
+          <div class="rbx-body-row">
+            <div class="rbx-arm left"></div>
+            <div class="rbx-torso" style="background:${opts.torso};color:${txtCol};">${opts.code}</div>
+            <div class="rbx-arm right"></div>
+          </div>
+          <div class="rbx-legs"><div class="rbx-leg"></div><div class="rbx-leg"></div></div>
+          <span class="rbx-label">${opts.label}</span>
+        </div>
+      `;
+    }
+
+    function renderSceneStage(roleKey, animState = 'idle') {
+      const r = ROLES[roleKey] || ROLES.NURSE;
+      const patientAvatar = buildRobloxCharacterHTML({
+        hat: '#f59e0b',
+        torso: '#2563eb',
+        code: 'Px',
+        label: 'Pasien ESRD'
+      }, animState);
+      const staffAvatar = buildRobloxCharacterHTML(r, animState);
+
+      document.getElementById('sceneActors').innerHTML = patientAvatar + staffAvatar;
+      document.getElementById('sceneRoleBadge').innerHTML = r.title;
+      document.getElementById('sceneDialogue').innerText = r.line;
+    }
+
+    function startQuizArena() {
+      const nama = document.getElementById('inpNama').value.trim();
+      const nim = document.getElementById('inpNim').value.trim();
+      const kelas = document.getElementById('inpKelas').value.trim();
+      const mode = document.getElementById('inpMode').value;
+
+      if (!nama || !nim || !kelas) {
+        alert('Mohon lengkapi Nama Mahasiswa, NIM, dan Kelas sebelum memulai kuis.');
+        return;
+      }
+
+      studentMeta = { nama, nim, kelas, mode };
+      if (mode === 'TEORI') {
+        activeQuestions = ALL_QUESTIONS.filter(q => q.cat === 'TEORI');
+      } else if (mode === 'KASUS') {
+        activeQuestions = ALL_QUESTIONS.filter(q => q.cat === 'KASUS');
+      } else {
+        activeQuestions = [...ALL_QUESTIONS];
+      }
+
+      currentIdx = 0;
+      userAnswers = {};
+      scorePoints = 0;
+      streakCount = 0;
+      timerSeconds = 0;
+
+      document.getElementById('quizSetupCard').classList.add('hidden');
+      document.getElementById('quizResultCard').classList.add('hidden');
+      document.getElementById('quizPlayCard').classList.remove('hidden');
+
+      document.getElementById('hudStudent').innerText = `${nama} (${nim})`;
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        timerSeconds++;
+        const mins = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+        const secs = String(timerSeconds % 60).padStart(2, '0');
+        document.getElementById('hudTime').innerText = `${mins}:${secs}`;
+      }, 1000);
+
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const item = activeQuestions[currentIdx];
+      const total = activeQuestions.length;
+      const answered = userAnswers[item.id] !== undefined;
+
+      document.getElementById('hudProg').innerText = `${currentIdx + 1} / ${total}`;
+      document.getElementById('hudPoints').innerText = scorePoints;
+      document.getElementById('hudStreak').innerText = `${streakCount}x`;
+      document.getElementById('progressFill').style.width = `${((currentIdx + 1) / total) * 100}%`;
+
+      let animState = 'idle';
+      if (answered) {
+        animState = userAnswers[item.id] === item.ans ? 'cheer' : 'oops';
+      }
+      renderSceneStage(item.role, animState);
+
+      document.getElementById('qPrompt').innerText = item.q;
+      const letters = ['A', 'B', 'C', 'D', 'E'];
+      const optContainer = document.getElementById('qOptions');
+      optContainer.innerHTML = '';
+
+      item.opts.forEach((optText, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'option-card';
+        btn.disabled = answered;
+
+        if (answered) {
+          if (idx === item.ans) btn.classList.add('correct');
+          else if (idx === userAnswers[item.id]) btn.classList.add('wrong');
+        }
+
+        btn.innerHTML = `<span class="opt-key">${letters[idx]}</span><span>${optText}</span>`;
+        btn.onclick = () => handleSelectAnswer(idx);
+        optContainer.appendChild(btn);
+      });
+
+      const expBox = document.getElementById('qExplanation');
+      if (answered) {
+        const isCorrect = userAnswers[item.id] === item.ans;
+        expBox.classList.remove('hidden');
+        expBox.style.borderLeftColor = isCorrect ? 'var(--roblox-green)' : 'var(--roblox-red)';
+        expBox.innerHTML = `
+          <strong>${isCorrect ? '&#9989; Jawaban Tepat! (+Poin &amp; Streak)' : '&#10060; Kurang Tepat — Kunci Jawaban: ' + letters[item.ans]}</strong>
+          <p style="margin:6px 0 0;"><strong>Pembahasan Klinis:</strong> ${item.exp}</p>
+        `;
+      } else {
+        expBox.classList.add('hidden');
+      }
+
+      document.getElementById('btnPrevQ').disabled = currentIdx === 0;
+      document.getElementById('btnNextQ').classList.toggle('hidden', currentIdx === total - 1);
+    }
+
+    function handleSelectAnswer(selectedIdx) {
+      const item = activeQuestions[currentIdx];
+      if (userAnswers[item.id] !== undefined) return;
+
+      userAnswers[item.id] = selectedIdx;
+      if (selectedIdx === item.ans) {
+        streakCount++;
+        const bonus = Math.min(streakCount * 10, 50);
+        scorePoints += (100 + bonus);
+      } else {
+        streakCount = 0;
+      }
+      renderQuestion();
+    }
+
+    function navigateQuestion(delta) {
+      const next = currentIdx + delta;
+      if (next >= 0 && next < activeQuestions.length) {
+        currentIdx = next;
+        renderQuestion();
+      }
+    }
+
+    function finishQuizArena() {
+      const total = activeQuestions.length;
+      const answeredCount = Object.keys(userAnswers).length;
+      if (answeredCount < total) {
+        const ok = confirm(`Anda baru menjawab ${answeredCount} dari ${total} soal. Yakin ingin mengakhiri dan menyimpan skor sekarang?`);
+        if (!ok) return;
+      }
+
+      if (timerInterval) clearInterval(timerInterval);
+
+      let correctCount = 0;
+      activeQuestions.forEach(q => {
+        if (userAnswers[q.id] === q.ans) correctCount++;
+      });
+
+      const nilaiAkhir = Math.round((correctCount / total) * 100);
+
+      // Simpan ke Leaderboard localStorage
+      const existing = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      existing.push({
+        nama: studentMeta.nama,
+        nim: studentMeta.nim,
+        kelas: studentMeta.kelas,
+        mode: studentMeta.mode,
+        benar: correctCount,
+        total: total,
+        nilai: nilaiAkhir,
+        skor: scorePoints,
+        durasi: timerSeconds,
+        waktu: new Date().toLocaleString('id-ID')
+      });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(existing));
+
+      document.getElementById('quizPlayCard').classList.add('hidden');
+      document.getElementById('quizResultCard').classList.remove('hidden');
+
+      document.getElementById('resHeaderText').innerHTML = `Peserta: <strong>${studentMeta.nama}</strong> (NIM: ${studentMeta.nim} &bull; ${studentMeta.kelas})`;
+      document.getElementById('resSkor').innerText = scorePoints;
+      document.getElementById('resBenar').innerText = `${correctCount} / ${total}`;
+      document.getElementById('resNilai').innerText = nilaiAkhir;
+      document.getElementById('resDurasi').innerText = `${timerSeconds} detik`;
+    }
+
+    function restartQuizArena() {
+      document.getElementById('quizResultCard').classList.add('hidden');
+      document.getElementById('quizSetupCard').classList.remove('hidden');
+    }
+
+    function renderLeaderboard() {
+      const tbody = document.getElementById('boardTbody');
+      const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+
+      if (!data.length) {
+        tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;color:var(--muted);">Belum ada data nilai tersimpan. Silakan kerjakan kuis terlebih dahulu.</td></tr>';
+        return;
+      }
+
+      data.sort((a, b) => {
+        if (b.nilai !== a.nilai) return b.nilai - a.nilai;
+        if (b.skor !== a.skor) return b.skor - a.skor;
+        return a.durasi - b.durasi;
+      });
+
+      tbody.innerHTML = data.map((row, idx) => `
+        <tr>
+          <td><strong>#${idx + 1}</strong></td>
+          <td>${row.nama}</td>
+          <td>${row.nim}</td>
+          <td>${row.kelas}</td>
+          <td>${row.mode}</td>
+          <td>${row.benar} / ${row.total}</td>
+          <td><strong>${row.nilai}</strong></td>
+          <td>${row.skor}</td>
+          <td>${row.durasi} dtk</td>
+        </tr>
+      `).join('');
+    }
+
+    function exportLeaderboardCSV() {
+      const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      if (!data.length) {
+        alert('Belum ada data nilai untuk diunduh.');
+        return;
+      }
+      const headers = ['Peringkat,Nama Mahasiswa,NIM,Kelas,Paket,Benar,Total Soal,Nilai Akhir,Skor Arena,Durasi (detik),Waktu'];
+      const rows = data.map((r, i) =>
+        `${i + 1},"${r.nama}","${r.nim}","${r.kelas}",${r.mode},${r.benar},${r.total},${r.nilai},${r.skor},${r.durasi},"${r.waktu}"`
+      );
+      const blob = new Blob([headers.concat(rows).join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Rekap_Nilai_Kuis_Paliatif_ESRD_Rajawali.csv';
+      a.click();
+    }
+
+    // Inisialisasi Bab I saat halaman dibuka
+    selectChapter(1, document.querySelector('.chap-btn'));
+  </script>
+</body>
+</html>
